@@ -22,7 +22,7 @@ The public website is a separate repo (`makers-lab`). Audio lives on the demo PC
 - **Outputs**, wired in `main.js` via `configureSceneHandlers`:
   - Scene: `stream-diffusion.js` (`VITE_STREAM_DIFFUSION_URL`, logs only if unset).
   - Audio: `sonos-control.js` (`VITE_SONOS_URL`, default `localhost:5005`, room "Immersive Experience Room").
-  - Scent: `scent-control.js` calls `scent-bridge.js` (HTTP :5011 to UDP 192.168.10.28:5010, the Olorama device).
+  - Scent: `scent-control.js` calls `scent-bridge.js` (HTTP :5011 to UDP 192.168.10.30:5010, the Olorama device). Defaults are the max settings (500 ms diffusion, 9000 ms fan) so the scent fills the room.
 - **Scent mapping:** `sensory/scent.js` maps keywords to slots 1–6. Slots 7–10 are placeholders, and the cartridge mapping is unconfirmed until the hardware is.
 - **Display:** a standard Three.js `WebGLRenderer`, full-screen in the browser on the iMac.
 
@@ -56,6 +56,6 @@ npm run scent-bridge   # scent relay :5011 -> Olorama UDP
 
 1. The dashboard and Nova are disconnected apps. A real backend is needed for session lifecycle, NFC, insights and `/sessions/assign`.
 2. AWS credentials are bundled into the browser (`VITE_` vars). Acceptable only on the locked-down kiosk PC. Anything public needs a server-side proxy.
-3. Olorama slots 7–10 are placeholders, and the device IP was last changed on 2026-10-19.
+3. Olorama slots 7–10 are placeholders, and the device IP was last changed on 2026-12-07 (now 192.168.10.30).
 4. `audio/sonos.js` references mp3 names (`finance.mp3`, `healthcare.mp3`, and others) that don't match the files in `audio/scenes/`.
 5. Build output (`dist/`, `*.tsbuildinfo`) may be tracked despite `.gitignore`; check before the first commit.

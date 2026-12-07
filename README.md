@@ -48,10 +48,10 @@ Vite only reads `.env` at server start, so **restart Vite after changing it**.
 Nova's `<scent_prompt>` tag is matched to a cartridge slot by `sensory/scent.js` and released alongside the scene and audio shifts. Browsers can't send UDP, so a small local relay forwards each slot to the Olorama device:
 
 ```bash
-npm run scent-bridge   # HTTP :5011 → UDP 192.168.10.28:5010
+npm run scent-bridge   # HTTP :5011 → UDP 192.168.10.30:5010
 ```
 
-The kiosk PC and the Olorama must be on the same subnet, with UDP 5010 allowed through the firewall. Override with `OLORAMA_IP` (device IP or subnet broadcast), `OLORAMA_PORT`, `OLORAMA_INTENSITY` (100–500 ms), `OLORAMA_FAN_MS`, and `SCENT_BRIDGE_PORT`. Slot → cartridge mapping in `sensory/scent.js` is a placeholder until the hardware is confirmed.
+The kiosk PC and the Olorama must be on the same subnet, with UDP 5010 allowed through the firewall. Override with `OLORAMA_IP` (device IP or subnet broadcast), `OLORAMA_PORT`, `OLORAMA_INTENSITY` (100–500 ms, default 500), `OLORAMA_FAN_MS` (1000–9000 ms, default 9000), and `SCENT_BRIDGE_PORT`. Slot → cartridge mapping in `sensory/scent.js` is a placeholder until the hardware is confirmed.
 
 ### Display
 
