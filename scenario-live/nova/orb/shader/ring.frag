@@ -78,5 +78,4 @@ void main() {
   c += vec3(0.0, 0.12, 0.0) * sw * uDebug;
 
   gl_FragColor = vec4(c, 1.0);
-  #include <colorspace_fragment>
 }

@@ -79,7 +79,7 @@ export function createRingOrb({ THREE, scene, uniforms, onFail }) {
   video.crossOrigin = 'anonymous';
 
   const tex = new THREE.VideoTexture(video);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.colorSpace = THREE.NoColorSpace;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
   tex.generateMipmaps = false;
